@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的认知变迁</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05080f;
+    --bg-deep: #0b111c;
+    --bg-panel: #101723;
+    --card: #0d1117;
+    --text: #d9e0ea;
+    --text-secondary: #a6b0bf;
+    --text-light: #6f7b8f;
+    --accent: #d4a853;
+    --accent-light: rgba(212,168,83,0.12);
+    --accent-medium: rgba(212,168,83,0.25);
+    --turn-accent: #e17055;
+    --turn-from: #8ea0b8;
+    --turn-bg: rgba(225,112,85,0.08);
+    --turn-border: rgba(225,112,85,0.22);
+    --stable: #74b9ff;
+    --stable-bg: rgba(116,185,255,0.08);
+    --growing: #fdcb6e;
+    --growing-bg: rgba(253,203,110,0.08);
+    --fading: #95a5a6;
+    --fading-bg: rgba(149,165,166,0.08);
+    --border: #1c2333;
+    --shadow: 0 8px 24px rgba(0,0,0,0.22);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.8;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 1200px 600px at 50% 10%, rgba(233,30,99,0.04) 0%, transparent 70%),
+      radial-gradient(ellipse 900px 500px at 80% 20%, rgba(33,150,243,0.05) 0%, transparent 70%),
+      radial-gradient(ellipse 700px 400px at 20% 55%, rgba(212,168,83,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  section { padding: 80px 0; }
+  @media (max-width: 600px) {
+    section { padding: 56px 0; }
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+  }
+
+  .intro-section {
+    padding-top: 120px;
+    padding-bottom: 80px;
+    text-align: center;
+  }
+
+  .page-title {
+    font-family: "Noto Serif SC", serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #e6edf3 0%, #d4a853 45%, #e6edf3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .profile-summary {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin: 0 auto 48px;
+    font-weight: 300;
+  }
+
+  .intro-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .intro-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: left;
+    box-shadow: var(--shadow);
+  }
+
+  .card-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .card-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .stages-timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .stages-timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), rgba(212,168,83,0.12));
+    border-radius: 1px;
+  }
+
+  .stage-item {
+    position: relative;
+    margin-bottom: 48px;
+  }
+
+  .stage-item:last-child { margin-bottom: 0; }
+
+  .stage-dot {
+    position: absolute;
+    left: -40px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg-panel);
+    border: 2.5px solid var(--accent);
+    z-index: 1;
+    box-shadow: 0 0 0 4px rgba(212,168,83,0.08);
+  }
+
+  .stage-item:last-child .stage-dot {
+    background: var(--accent);
+  }
+
+  .stage-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stage-name {
+    font-family: "Noto Serif SC", serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .stage-period {
+    font-size: 13px;
+    color: var(--text-light);
+    white-space: nowrap;
+  }
+
+  .stage-summary {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 14px;
+    font-weight: 300;
+  }
+
+  .stage-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .topic-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: var(--accent-light);
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+
+  .book-tag {
+    display: inline-block;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .meta-separator {
+    width: 1px;
+    height: 14px;
+    background: var(--border);
+    margin: 0 4px;
+  }
+
+  .turning-section {
+    background: transparent;
+    margin: 0 -9999px;
+    padding: 80px 9999px;
+  }
+
+  .turning-section .section-label,
+  .turning-section .section-title {
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: "Noto Serif SC", serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 48px;
+    color: var(--text);
+  }
+
+  .turn-card {
+    background: var(--turn-bg);
+    border: 1px solid var(--turn-border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    position: relative;
+    backdrop-filter: blur(10px);
+  }
+
+  .turn-card:last-child { margin-bottom: 0; }
+
+  .turn-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    background: var(--turn-accent);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .turn-period {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--turn-accent);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .turn-direction {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .turn-from,
+  .turn-to {
+    font-family: "Noto Serif SC", serif;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .turn-from { color: var(--turn-from); }
+  .turn-to { color: var(--turn-accent); }
+
+  .turn-arrow {
+    font-size: 20px;
+    color: var(--turn-accent);
+    font-weight: 300;
+  }
+
+  .turn-change {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .turn-evidence {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px dashed var(--turn-border);
+  }
+
+  .evidence-item {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .evidence-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .evidence-value {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .evidence-book {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .threads-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .thread-group {
+    border-radius: 16px;
+    padding: 28px 24px;
+    border: 1px solid;
+    box-shadow: var(--shadow);
+    background: var(--card);
+  }
+
+  .thread-group.stable {
+    background: linear-gradient(135deg, var(--stable-bg), rgba(116,185,255,0.02));
+    border-color: rgba(116,185,255,0.18);
+  }
+
+  .thread-group.growing {
+    background: linear-gradient(135deg, var(--growing-bg), rgba(253,203,110,0.02));
+    border-color: rgba(253,203,110,0.18);
+  }
+
+  .thread-group.fading {
+    background: linear-gradient(135deg, var(--fading-bg), rgba(149,165,166,0.02));
+    border-color: rgba(149,165,166,0.18);
+  }
+
+  .thread-group-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .thread-group.stable .thread-group-title { color: var(--stable); }
+  .thread-group.growing .thread-group-title { color: var(--growing); }
+  .thread-group.fading .thread-group-title { color: var(--fading); }
+
+  .thread-icon {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .thread-group.stable .thread-icon { background: var(--stable); }
+  .thread-group.growing .thread-icon { background: var(--growing); }
+  .thread-group.fading .thread-icon { background: var(--fading); }
+
+  .thread-item {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    padding: 6px 0 6px 16px;
+    position: relative;
+  }
+
+  .thread-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+  }
+
+  .thread-group.stable .thread-item::before { background: var(--stable); }
+  .thread-group.growing .thread-item::before { background: var(--growing); }
+  .thread-group.fading .thread-item::before { background: var(--fading); }
+
+  .closing-section {
+    text-align: center;
+    padding-bottom: 120px;
+  }
+
+  .closing-divider {
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    margin: 0 auto 40px;
+    border-radius: 1px;
+  }
+
+  .closing-summary {
+    font-family: "Noto Serif SC", serif;
+    font-size: 18px;
+    line-height: 2;
+    color: var(--text);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+  }
+
+  .closing-takeaway {
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 16px 28px;
+    border: 1px solid var(--accent-medium);
+    border-radius: 12px;
+    display: inline-block;
+    background: var(--accent-light);
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    .intro-section { padding-top: 80px; }
+    .page-title { font-size: 28px; }
+    .intro-cards { grid-template-columns: 1fr; max-width: 360px; }
+    .stages-timeline { padding-left: 28px; }
+    .stage-dot { left: -28px; width: 14px; height: 14px; }
+    .stage-name { font-size: 17px; }
+    .stage-summary { font-size: 14px; }
+    .turning-section { padding: 56px 9999px; }
+    .turn-card { padding: 24px 20px; }
+    .turn-from, .turn-to { font-size: 18px; }
+    .turn-change { font-size: 14px; }
+    .turn-evidence { flex-direction: column; gap: 12px; }
+    .evidence-item { min-width: auto; }
+    .closing-summary { font-size: 16px; }
+    .closing-takeaway { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script>
+  const pageData = __COGNITIVE_SHIFT_DATA__;
+
+  function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) {
+      element.className = className;
+    }
+    if (text !== undefined && text !== null) {
+      element.textContent = text;
+    }
+    return element;
+  }
+
+  function appendList(container, items, className) {
+    (items || []).forEach((item) => {
+      container.appendChild(createElement("div", className, item));
+    });
+  }
+
+  function buildIntroSection(data) {
+    const section = createElement("section", "intro-section");
+    const container = createElement("div", "container");
+
+    container.appendChild(createElement("h1", "page-title fade-in", data.title || "我的认知变迁"));
+    container.appendChild(createElement("p", "profile-summary fade-in", data.intro.profile_summary || ""));
+
+    const cards = createElement("div", "intro-cards");
+    const stableCard = createElement("div", "intro-card fade-in");
+    stableCard.appendChild(createElement("div", "card-tag", "始终不变"));
+    stableCard.appendChild(createElement("div", "card-text", data.intro.stable_core || ""));
+    cards.appendChild(stableCard);
+
+    const shiftCard = createElement("div", "intro-card fade-in");
+    shiftCard.appendChild(createElement("div", "card-tag", "最新变化"));
+    shiftCard.appendChild(createElement("div", "card-text", data.intro.emerging_shift || ""));
+    cards.appendChild(shiftCard);
+
+    container.appendChild(cards);
+    section.appendChild(container);
+    return section;
+  }
+
+  function buildStagesSection(data) {
+    const section = createElement("section");
+    const container = createElement("div", "container");
+    container.appendChild(createElement("div", "section-label fade-in", "认知变迁阶段"));
+
+    const timeline = createElement("div", "stages-timeline");
+
+    (data.stages || []).forEach((stage) => {
+      const item = createElement("div", "stage-item fade-in");
+      item.appendChild(createElement("div", "stage-dot"));
+
+      const header = createElement("div", "stage-header");
+      header.appendChild(createElement("span", "stage-name", stage.name || ""));
+      header.appendChild(createElement("span", "stage-period", stage.period || ""));
+      item.appendChild(header);
+
+      item.appendChild(createElement("div", "stage-summary", stage.summary || ""));
+
+      const meta = createElement("div", "stage-meta");
+      (stage.core_topics || []).forEach((topic) => {
+        meta.appendChild(createElement("span", "topic-tag", topic));
+      });
+
+      if ((stage.core_topics || []).length && (stage.representative_books || []).length) {
+        meta.appendChild(createElement("span", "meta-separator"));
+      }
+
+      (stage.representative_books || []).forEach((book) => {
+        meta.appendChild(createElement("span", "book-tag", book));
+      });
+
+      item.appendChild(meta);
+      timeline.appendChild(item);
+    });
+
+    container.appendChild(timeline);
+    section.appendChild(container);
+    return section;
+  }
+
+  function buildTurningSection(data) {
+    const section = createElement("section", "turning-section");
+    const container = createElement("div", "container");
+
+    container.appendChild(createElement("div", "section-label fade-in", "关键转向"));
+    const title = `${(data.turning_points || []).length || ""}次认知转向`;
+    container.appendChild(createElement("h2", "section-title fade-in", title));
+
+    (data.turning_points || []).forEach((turn) => {
+      const card = createElement("div", "turn-card fade-in");
+      card.appendChild(createElement("div", "turn-period", turn.period || ""));
+
+      const direction = createElement("div", "turn-direction");
+      direction.appendChild(createElement("span", "turn-from", turn.from || ""));
+      direction.appendChild(createElement("span", "turn-arrow", "→"));
+      direction.appendChild(createElement("span", "turn-to", turn.to || ""));
+      card.appendChild(direction);
+
+      card.appendChild(createElement("div", "turn-change", turn.change || ""));
+
+      const evidence = createElement("div", "turn-evidence");
+      const bookItem = createElement("div", "evidence-item");
+      bookItem.appendChild(createElement("div", "evidence-label", "标志书籍"));
+      bookItem.appendChild(createElement("div", "evidence-value evidence-book", turn.evidence_book || ""));
+      evidence.appendChild(bookItem);
+
+      const noteItem = createElement("div", "evidence-item");
+      noteItem.appendChild(createElement("div", "evidence-label", "阅读证据"));
+      noteItem.appendChild(createElement("div", "evidence-value", turn.evidence_note || ""));
+      evidence.appendChild(noteItem);
+
+      card.appendChild(evidence);
+      container.appendChild(card);
+    });
+
+    section.appendChild(container);
+    return section;
+  }
+
+  function buildThreadGroup(kind, title, items) {
+    const group = createElement("div", `thread-group ${kind} fade-in`);
+    const heading = createElement("div", "thread-group-title");
+    heading.appendChild(createElement("span", "thread-icon"));
+    heading.appendChild(document.createTextNode(title));
+    group.appendChild(heading);
+    appendList(group, items, "thread-item");
+    return group;
+  }
+
+  function buildThreadsSection(data) {
+    const section = createElement("section");
+    const container = createElement("div", "container");
+    container.appendChild(createElement("div", "section-label fade-in", "认知线索追踪"));
+
+    const grid = createElement("div", "threads-grid");
+    grid.appendChild(buildThreadGroup("stable", "一直都在", data.threads.stable || []));
+    grid.appendChild(buildThreadGroup("growing", "越来越强", data.threads.growing || []));
+    grid.appendChild(buildThreadGroup("fading", "逐渐淡出", data.threads.fading || []));
+
+    container.appendChild(grid);
+    section.appendChild(container);
+    return section;
+  }
+
+  function buildClosingSection(data) {
+    const section = createElement("section", "closing-section");
+    const container = createElement("div", "container");
+    container.appendChild(createElement("div", "closing-divider fade-in"));
+    container.appendChild(createElement("p", "closing-summary fade-in", data.closing.summary || ""));
+    container.appendChild(createElement("div", "closing-takeaway fade-in", data.closing.final_takeaway || ""));
+    section.appendChild(container);
+    return section;
+  }
+
+  function setupFadeIn() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) {
+          return;
+        }
+
+        const delay = Number(entry.target.dataset.delay || 0);
+        window.setTimeout(() => {
+          entry.target.classList.add("visible");
+        }, delay);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+    document.querySelectorAll(".fade-in").forEach((element, index) => {
+      element.dataset.delay = Math.min(index % 5, 3) * 80;
+      observer.observe(element);
+    });
+  }
+
+  function renderPage(data) {
+    document.title = data.title || "我的认知变迁";
+
+    const app = document.getElementById("app");
+    app.appendChild(buildIntroSection(data));
+    app.appendChild(buildStagesSection(data));
+    app.appendChild(buildTurningSection(data));
+    app.appendChild(buildThreadsSection(data));
+    app.appendChild(buildClosingSection(data));
+
+    setupFadeIn();
+  }
+
+  renderPage(pageData);
+</script>
+</body>
+</html>
